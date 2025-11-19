@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 192 45% 12%;
+    --foreground: 180 10% 95%;
+
+    --card: 192 40% 15%;
+    --card-foreground: 180 10% 95%;
+
+    --popover: 192 45% 10%;
+    --popover-foreground: 180 10% 95%;
+
+    --primary: 28 85% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 192 35% 20%;
+    --secondary-foreground: 180 10% 95%;
+
+    --muted: 192 30% 25%;
+    --muted-foreground: 180 8% 60%;
+
+    --accent: 28 85% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 192 30% 22%;
+    --input: 192 35% 18%;
+    --ring: 28 85% 55%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 192 50% 10%;
+    --sidebar-foreground: 180 10% 85%;
+    --sidebar-primary: 28 85% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 192 40% 15%;
+    --sidebar-accent-foreground: 180 10% 95%;
+    --sidebar-border: 192 35% 18%;
+    --sidebar-ring: 28 85% 55%;
+
+    --hero-gradient: linear-gradient(to right, hsl(192, 45%, 12%), transparent);
+    --card-hover: 192 40% 18%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .movie-card {
+    @apply bg-card rounded-lg overflow-hidden transition-all duration-300 hover:scale-105 hover:bg-card-hover cursor-pointer;
+  }
+
+  .genre-pill {
+    @apply px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 cursor-pointer;
+  }
+
+  .genre-pill-active {
+    @apply bg-primary text-primary-foreground;
+  }
+
+  .genre-pill-inactive {
+    @apply bg-secondary text-secondary-foreground hover:bg-muted;
+  }
+}
